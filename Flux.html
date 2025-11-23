@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.card {
+  width: 300px;
+  margin: 20px auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 10px;
+  text-align: left;
+  font-family: Arial, sans-serif;
+}
+
+.card .title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.card .price {
+  font-size: 18px;
+  color: green;
+}
+
+.card .features {
+  list-style: none;
+  padding-left: 0;
+}
+
+.card .features li {
+  padding: 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.card .btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.card .btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="pricing-container"></div>
+
+<script>
+function Carte(titre, prix, features) {
+  // Crée le conteneur principal
+  const card = document.createElement('div');
+  card.className = 'card';
+  
+  // Titre
+  const h2 = document.createElement('h2');
+  h2.className = 'title';
+  h2.textContent = titre;
+  card.appendChild(h2);
+  
+  // Prix
+  const p = document.createElement('p');
+  p.className = 'price';
+  p.textContent = prix;
+  card.appendChild(p);
+  
+  // Liste des fonctionnalités
+  const ul = document.createElement('ul');
+  ul.className = 'features';
+  features.forEach(f => {
+    const li = document.createElement('li');
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  
+  // Bouton
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = "Démarrer l'essai";
+  card.appendChild(btn);
+  
+  return card;
+}
+
+// Exemple d’utilisation
+const container = document.getElementById('pricing-container');
+
+const carte1 = Carte("Forfait de base", "9,99 $/mois", [
+  "1 Go de stockage",
+  "Assistance de base",
+  "Toutes les fonctionnalités principales"
+]);
+
+const carte2 = Carte("Forfait Pro", "19,99 $/mois", [
+  "10 Go de stockage",
+  "Support prioritaire",
+  "Toutes les fonctionnalités principales"
+]);
+
+container.appendChild(carte1);
+container.appendChild(carte2);
+</script>
+
+</body>
+</html>
